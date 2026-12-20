@@ -1,6 +1,6 @@
 # Расширение MIPC без модального двойника
 
-Проект проверяет предложенный контрпример к утверждению, что у каждого расширения монадического интуиционистского исчисления MIPC есть модальный двойник. В статье используются пять пропозициональных букв и одна дополнительная аксиома. Формализация ведётся в Lean 4 по образцу [проекта для IQC](https://github.com/thelemey/Alexei-Modal-Companion).
+Проект проверяет предложенный контрпример к утверждению, что у каждого расширения монадического интуиционистского исчисления MIPC есть модальный двойник. В рукописи используются пять пропозициональных букв и одна дополнительная аксиома. Доказательство формализовано в Lean 4 по образцу [проекта для IQC](https://github.com/thelemey/Alexei-Modal-Companion).
 
 **Ход работы** · [Граф и список проверок](docs/verification.md) · [Сборки Lean](https://github.com/thelemey/Alexei-Modal-Companion-MIPC--conunterexample-/actions) · [Рукопись в PDF](MIPC-counterexample.pdf)
 
@@ -25,7 +25,23 @@ $$
 
 ## Состояние формализации
 
-Все 16 узлов графа проверены. [Main.lean](lean/MIPC/Main.lean) объединяет обе части в `MIPC.Paper.main : Separation E F`. Теорема `MIPC.Paper.no_companion` не имеет гипотез. Доказаны также непротиворечивость L, строгость включения в ρτL и несюръективность ρ. Задание синтаксиса и правил доступно в [Logic.lean](lean/MIPC/Logic.lean).
+Проверены все 19 узлов графа, включая строгость расширения MIPC. [Main.lean](lean/MIPC/Main.lean) объединяет обе части в `MIPC.Paper.main : Separation E F`. Теорема `MIPC.Paper.no_companion` не имеет гипотез. Доказаны также непротиворечивость L, строгость включения в ρτL и несюръективность ρ. См. [синтаксис](lean/MIPC/Syntax.lean) и [правила вывода](lean/MIPC/Logic.lean).
+
+Главное утверждение с раскрытым определением двойника записано как `MIPC.Paper.result`. В нём `base` — MIPC, `L` — пересечение всех монадических логик с аксиомой E. Область квантора по Y включает **все** нормальные расширения MS4.
+
+```lean
+theorem result : Monadic L ∧ (∀ p, base p → L p) ∧ (L E ∧ ¬ base E) ∧
+    ¬ L .bot ∧ ¬ L F ∧ modalPlus (tr E) (tr F) ∧
+    ¬ ∃ Y : Theory .modal, Normal Y ∧ ∀ p, L p ↔ Y (tr p)
+```
+
+| Этап | Где смотреть |
+|---|---|
+| Модальная подстановка и вывод перевода F | [Modal.lean](lean/MIPC/Modal.lean) |
+| Проверка контроценки для F | [Refutation.lean](lean/MIPC/Refutation.lean) |
+| Общезначимость E при всех допустимых оценках | [Validity.lean](lean/MIPC/Validity.lean) |
+| Опровержение E при снятии стабилизации | [Proper.lean](lean/MIPC/Proper.lean) |
+| Отсутствие двойника и несюръективность ρ | [Main.lean](lean/MIPC/Main.lean) |
 
 ## Воспроизведение
 
@@ -35,14 +51,14 @@ $$
 python3 check_mipc.py
 cd lean
 lake build
-lake env lean Audit.lean
+lake env lean -DwarningAsError=true Audit.lean
 ```
 
 [Audit.lean](lean/Audit.lean) проверяет типы, раскрытие подстановки и зависимости теорем в пространстве имён `MIPC`. Разрешены только стандартные основания Lean `propext`, `Classical.choice`, `Quot.sound`. Зависимость от `sorryAx` завершает проверку с ошибкой.
 
 [Проверка на Python](check_mipc.py) хранит конечную сводку по уже пройденным слоям и перебирает возможные продолжения. Она служит дополнительным тестом. Модальный вывод в ней не проверяется.
 
-[Исходник статьи](MIPC-counterexample.tex) собирается двумя запусками `xelatex MIPC-counterexample.tex`. Нужны шрифты Noto Serif, Noto Sans и Latin Modern Math. PDF фиксирует исходную рукопись. Текущий статус Lean отражён в графе.
+[Исходник статьи](MIPC-counterexample.tex) собирается двумя запусками `xelatex MIPC-counterexample.tex`. Нужны шрифты Noto Serif, Noto Sans и Latin Modern Math. В PDF сохранена исходная версия рукописи до начала работы над Lean. Замечание в §7 о статусе формализации относится к этой версии. Текущий статус отражён в графе.
 
 ## Литература
 

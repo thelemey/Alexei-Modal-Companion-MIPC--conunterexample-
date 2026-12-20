@@ -1,3 +1,4 @@
+import MIPC.Proper
 import MIPC.Extension
 import MIPC.Modal
 import MIPC.Refutation
@@ -31,5 +32,13 @@ theorem rho_not_surjective :
   intro onto
   obtain ⟨Y, hy, eq⟩ := onto L (plus_monadic E)
   exact no_companion ⟨Y, hy, fun p => by rw [eq]⟩
+
+/-- The extension is proper, consistent and has no modal companion.
+The last conjunct unfolds the definition for direct inspection. -/
+theorem result : Monadic L ∧ (∀ p, base p → L p) ∧ (L E ∧ ¬ base E) ∧
+    ¬ L .bot ∧ ¬ L F ∧ modalPlus (tr E) (tr F) ∧
+    ¬ ∃ Y : Theory .modal, Normal Y ∧ ∀ p, L p ↔ Y (tr p) :=
+  ⟨plus_monadic E, proper.1, proper.2, consistent, non_derivability,
+    modal_separation, no_companion⟩
 
 end MIPC.Paper

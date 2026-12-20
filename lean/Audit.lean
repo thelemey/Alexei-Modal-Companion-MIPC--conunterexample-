@@ -7,18 +7,15 @@ example : tr (.ex u) = Form.dia (.box (.atom .u)) := rfl
 example : tr (.all u) = Form.box (.all (.box (.atom .u))) := rfl
 example : withW E = Form.box (.imp (.conj (tr H) (withW G)) (tr S)) := rfl
 example : ¬ Model.Valid F := Model.Witness.not_valid_F
-
-
+example : Model.Valid E := Model.valid_E
 example : modalPlus (tr E) (tr F) := modal_separation
-
 example : Monadic Model.Valid := Model.valid_monadic
-
-
-
 example : Monadic L := plus_monadic E
+example : L E ∧ ¬ base E := proper.2
 example : ¬ L F := non_derivability
 example : Separation E F := MIPC.Paper.main
 example : ¬ ∃ Y : Theory .modal, Normal Y ∧ ∀ p, L p ↔ Y (tr p) := no_companion
+
 -- Check the transitive dependencies of every theorem and axiom in the project namespace.
 run_cmd do
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]
@@ -53,3 +50,9 @@ run_cmd do
 #print axioms MIPC.Paper.counterexample
 #print axioms MIPC.Paper.strict_closure
 #print axioms MIPC.Paper.rho_not_surjective
+
+#print axioms MIPC.plus_monadic
+#print axioms MIPC.Model.Witness.alternation
+#print axioms MIPC.Model.Witness.not_stable_TW
+#print axioms MIPC.Paper.proper
+#print axioms MIPC.Paper.result
