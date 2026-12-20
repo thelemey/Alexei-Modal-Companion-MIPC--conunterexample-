@@ -8,6 +8,8 @@ example : tr (.all u) = Form.box (.all (.box (.atom .u))) := rfl
 example : withW E = Form.box (.imp (.conj (tr H) (withW G)) (tr S)) := rfl
 example : ¬ Model.Valid F := Model.Witness.not_valid_F
 
+
+example : modalPlus (tr E) (tr F) := modal_separation
 -- Check the transitive dependencies of every theorem and axiom in the project namespace.
 run_cmd do
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]
@@ -24,3 +26,6 @@ run_cmd do
 
 #print axioms MIPC.Paper.reduce
 #print axioms MIPC.Model.Witness.not_valid_F
+
+#print axioms MIPC.Paper.modal_solution
+#print axioms MIPC.Paper.modal_separation
