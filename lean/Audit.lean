@@ -14,6 +14,11 @@ example : modalPlus (tr E) (tr F) := modal_separation
 example : Monadic Model.Valid := Model.valid_monadic
 
 
+
+example : Monadic L := plus_monadic E
+example : ¬ L F := non_derivability
+example : Separation E F := MIPC.Paper.main
+example : ¬ ∃ Y : Theory .modal, Normal Y ∧ ∀ p, L p ↔ Y (tr p) := no_companion
 -- Check the transitive dependencies of every theorem and axiom in the project namespace.
 run_cmd do
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]
@@ -40,3 +45,11 @@ run_cmd do
 #print axioms MIPC.Model.Ctx.limit_gap
 #print axioms MIPC.Model.Ctx.finite_D
 #print axioms MIPC.Model.Ctx.limit_D
+
+#print axioms MIPC.Model.valid_E
+#print axioms MIPC.Paper.non_derivability
+#print axioms MIPC.Paper.main
+#print axioms MIPC.Paper.no_companion
+#print axioms MIPC.Paper.counterexample
+#print axioms MIPC.Paper.strict_closure
+#print axioms MIPC.Paper.rho_not_surjective
