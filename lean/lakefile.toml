@@ -1,0 +1,6 @@
+name = "mipc-counterexample"
+version = "0.1.0"
+defaultTargets = ["MIPC"]
+
+[[lean_lib]]
+name = "MIPC"

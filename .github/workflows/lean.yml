@@ -1,0 +1,27 @@
+name: Lean
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Build Lean project
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          lake-package-directory: lean
+          auto-config: "false"
+          build: "true"
+          use-github-cache: "false"
+      - name: Check examples and axiom dependencies
+        working-directory: lean
+        run: lake env lean Audit.lean
+      - name: Check the finite-state calculation
+        run: python3 check_mipc.py
