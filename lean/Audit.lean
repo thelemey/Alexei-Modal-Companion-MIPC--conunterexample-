@@ -10,6 +10,8 @@ example : ¬ Model.Valid F := Model.Witness.not_valid_F
 
 
 example : modalPlus (tr E) (tr F) := modal_separation
+
+example : Monadic Model.Valid := Model.valid_monadic
 -- Check the transitive dependencies of every theorem and axiom in the project namespace.
 run_cmd do
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]
@@ -29,3 +31,6 @@ run_cmd do
 
 #print axioms MIPC.Paper.modal_solution
 #print axioms MIPC.Paper.modal_separation
+
+#print axioms MIPC.Model.admissible
+#print axioms MIPC.Model.valid_monadic
